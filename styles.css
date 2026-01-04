@@ -686,12 +686,13 @@ body {
 
 .vietnam-svg-map {
     width: 100%;
-    max-width: 500px;
+    max-width: 400px;
     height: auto;
+    min-height: 500px;
 }
 
 .vietnam-svg-map .region-label {
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 700;
     fill: #1a5f7a;
     text-anchor: middle;
@@ -700,23 +701,36 @@ body {
 }
 
 .vietnam-svg-map .city-label {
-    font-size: 9px;
-    fill: #555;
+    font-size: 8px;
+    fill: #333;
     text-anchor: start;
     font-weight: 500;
 }
 
-.vietnam-svg-map .sea-label {
-    font-size: 12px;
-    fill: #1976d2;
-    font-style: italic;
-    text-anchor: middle;
+.vietnam-svg-map .capital-label {
+    font-size: 9px;
+    fill: #d32f2f;
+    text-anchor: start;
+    font-weight: 600;
 }
 
 .vietnam-svg-map .province-label {
-    font-size: 8px;
-    fill: #666;
+    font-size: 7px;
+    fill: #555;
     text-anchor: start;
+}
+
+.vietnam-svg-map .island-label {
+    font-size: 7px;
+    fill: #2e7d32;
+    text-anchor: middle;
+}
+
+.vietnam-svg-map .sea-label {
+    font-size: 10px;
+    fill: #1976d2;
+    font-style: italic;
+    text-anchor: middle;
 }
 
 /* Map Tooltip */

@@ -671,24 +671,25 @@ function updateMapMarkers(results) {
         locationsListContainer.innerHTML = '';
     }
 
-    // SVG coordinates for each location (x, y in SVG viewBox 500x900)
+    // SVG coordinates for each location (x, y in SVG viewBox 300x600)
+    // Positions aligned with the S-shape Vietnam map
     const svgPositions = {
-        'kcn-dinh-vu': { x: 320, y: 140 },      // Hải Phòng
-        'kcn-yen-phong': { x: 280, y: 115 },    // Bắc Ninh
-        'kcn-tien-hai': { x: 295, y: 170 },     // Thái Bình
-        'kkt-nghi-son': { x: 300, y: 280 },     // Thanh Hóa
-        'kkt-vung-ang': { x: 285, y: 370 },     // Hà Tĩnh
-        'kkt-dung-quat': { x: 265, y: 630 },    // Quảng Ngãi
-        'kkt-chu-lai': { x: 255, y: 575 },      // Quảng Nam
-        'kcn-phu-my': { x: 205, y: 635 },       // BR-VT
-        'kcn-long-son': { x: 220, y: 655 },     // BR-VT
-        'kcn-hiep-phuoc': { x: 175, y: 615 },   // TPHCM
-        'kcn-cai-mep': { x: 215, y: 645 },      // BR-VT
-        'kcn-nhon-trach': { x: 190, y: 620 },   // Đồng Nai
-        'kcn-my-xuan': { x: 200, y: 640 },      // BR-VT
-        'kcn-tra-noc': { x: 115, y: 695 },      // Cần Thơ
-        'kcn-song-hau': { x: 100, y: 720 },     // Hậu Giang
-        'kcn-binh-duong': { x: 165, y: 590 }    // Bình Dương
+        'kcn-dinh-vu': { x: 195, y: 100 },      // Hải Phòng - Northeast coast
+        'kcn-yen-phong': { x: 160, y: 82 },     // Bắc Ninh - Near Hanoi
+        'kcn-tien-hai': { x: 175, y: 135 },     // Thái Bình - Red River Delta
+        'kkt-nghi-son': { x: 160, y: 220 },     // Thanh Hóa - North Central
+        'kkt-vung-ang': { x: 152, y: 280 },     // Hà Tĩnh - North Central Coast
+        'kkt-dung-quat': { x: 165, y: 395 },    // Quảng Ngãi - South Central
+        'kkt-chu-lai': { x: 160, y: 360 },      // Quảng Nam - Central
+        'kcn-phu-my': { x: 168, y: 510 },       // BR-VT - Southeast
+        'kcn-long-son': { x: 175, y: 525 },     // BR-VT - Southeast coast
+        'kcn-hiep-phuoc': { x: 148, y: 485 },   // TPHCM - South
+        'kcn-cai-mep': { x: 172, y: 518 },      // BR-VT - Deep port
+        'kcn-nhon-trach': { x: 158, y: 495 },   // Đồng Nai - Near HCMC
+        'kcn-my-xuan': { x: 165, y: 508 },      // BR-VT - Industrial
+        'kcn-tra-noc': { x: 108, y: 550 },      // Cần Thơ - Mekong Delta
+        'kcn-song-hau': { x: 95, y: 568 },      // Hậu Giang - Mekong Delta
+        'kcn-binh-duong': { x: 142, y: 468 }    // Bình Dương - Near HCMC
     };
 
     // Sort results by score for display
