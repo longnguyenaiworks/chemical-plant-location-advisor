@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Lựa chọn Địa điểm Nhà máy Hóa chất</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-industry"></i>
+                    <span>ChemPlant Location Advisor</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="#" class="nav-link active" data-section="search">
+                        <i class="fas fa-search"></i> Tìm kiếm
+                    </a>
+                    <a href="#" class="nav-link" data-section="compare">
+                        <i class="fas fa-balance-scale"></i> So sánh
+                    </a>
+                    <a href="#" class="nav-link" data-section="map">
+                        <i class="fas fa-map-marked-alt"></i> Bản đồ
+                    </a>
+                    <a href="#" class="nav-link" data-section="about">
+                        <i class="fas fa-info-circle"></i> Hướng dẫn
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section id="search-section" class="section active">
+                <div class="section-header">
+                    <h1>Lựa chọn Địa điểm Xây dựng Nhà máy Hóa chất</h1>
+                    <p>Hệ thống đánh giá và đề xuất địa điểm dựa trên bộ tiêu chí toàn diện</p>
+                </div>
+
+                <div class="content-wrapper">
+                    <!-- Filter Panel -->
+                    <aside class="filter-panel">
+                        <div class="filter-header">
+                            <h2><i class="fas fa-filter"></i> Điều kiện lọc</h2>
+                            <button class="btn-reset" onclick="resetFilters()">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+
+                        <!-- Product Type -->
+                        <div class="filter-group">
+                            <h3><i class="fas fa-flask"></i> Nhóm sản phẩm hóa chất</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="product" value="petrochemical" checked>
+                                    <span class="checkmark"></span>
+                                    Hóa dầu (Petrochemical)
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="product" value="fertilizer">
+                                    <span class="checkmark"></span>
+                                    Phân bón (Fertilizer)
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="product" value="industrial">
+                                    <span class="checkmark"></span>
+                                    Hóa chất công nghiệp
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="product" value="plastic">
+                                    <span class="checkmark"></span>
+                                    Nhựa & Polymer
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="product" value="specialty">
+                                    <span class="checkmark"></span>
+                                    Hóa chất đặc biệt
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Region -->
+                        <div class="filter-group">
+                            <h3><i class="fas fa-map"></i> Vùng miền</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="region" value="north" checked>
+                                    <span class="checkmark"></span>
+                                    Miền Bắc
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="region" value="central" checked>
+                                    <span class="checkmark"></span>
+                                    Miền Trung
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="region" value="south" checked>
+                                    <span class="checkmark"></span>
+                                    Miền Nam
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Criteria Weights -->
+                        <div class="filter-group">
+                            <h3><i class="fas fa-sliders-h"></i> Trọng số tiêu chí</h3>
+
+                            <div class="weight-slider">
+                                <label>
+                                    <span>Nguồn nguyên liệu</span>
+                                    <span class="weight-value" id="weight-material-val">25%</span>
+                                </label>
+                                <input type="range" id="weight-material" min="0" max="100" value="25"
+                                    oninput="updateWeight('material')">
+                            </div>
+
+                            <div class="weight-slider">
+                                <label>
+                                    <span>Chi phí sản xuất</span>
+                                    <span class="weight-value" id="weight-cost-val">25%</span>
+                                </label>
+                                <input type="range" id="weight-cost" min="0" max="100" value="25"
+                                    oninput="updateWeight('cost')">
+                            </div>
+
+                            <div class="weight-slider">
+                                <label>
+                                    <span>Hạ tầng & Logistics</span>
+                                    <span class="weight-value" id="weight-infra-val">25%</span>
+                                </label>
+                                <input type="range" id="weight-infra" min="0" max="100" value="25"
+                                    oninput="updateWeight('infra')">
+                            </div>
+
+                            <div class="weight-slider">
+                                <label>
+                                    <span>Nhân lực & Chính sách</span>
+                                    <span class="weight-value" id="weight-policy-val">25%</span>
+                                </label>
+                                <input type="range" id="weight-policy" min="0" max="100" value="25"
+                                    oninput="updateWeight('policy')">
+                            </div>
+
+                            <div class="weight-total">
+                                <span>Tổng trọng số:</span>
+                                <span id="total-weight" class="valid">100%</span>
+                            </div>
+                        </div>
+
+                        <!-- Additional Filters -->
+                        <div class="filter-group">
+                            <h3><i class="fas fa-cog"></i> Yêu cầu bổ sung</h3>
+
+                            <div class="select-group">
+                                <label>Tiếp cận cảng biển</label>
+                                <select id="port-access">
+                                    <option value="any">Không yêu cầu</option>
+                                    <option value="required">Bắt buộc có</option>
+                                    <option value="deep">Cảng nước sâu</option>
+                                </select>
+                            </div>
+
+                            <div class="select-group">
+                                <label>Công suất điện</label>
+                                <select id="power-capacity">
+                                    <option value="any">Không giới hạn</option>
+                                    <option value="high">Cao (>100MW)</option>
+                                    <option value="medium">Trung bình (50-100MW)</option>
+                                </select>
+                            </div>
+
+                            <div class="select-group">
+                                <label>Xử lý chất thải</label>
+                                <select id="waste-treatment">
+                                    <option value="any">Không yêu cầu</option>
+                                    <option value="basic">Cơ bản</option>
+                                    <option value="advanced">Nâng cao (hóa chất)</option>
+                                </select>
+                            </div>
+
+                            <div class="select-group">
+                                <label>Diện tích yêu cầu (ha)</label>
+                                <select id="area-required">
+                                    <option value="any">Không giới hạn</option>
+                                    <option value="small">< 10 ha</option>
+                                    <option value="medium">10 - 50 ha</option>
+                                    <option value="large">> 50 ha</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="btn-search" onclick="searchLocations()">
+                            <i class="fas fa-search"></i> Tìm kiếm địa điểm
+                        </button>
+                    </aside>
+
+                    <!-- Results Panel -->
+                    <div class="results-panel">
+                        <div class="results-header">
+                            <h2>Kết quả đề xuất</h2>
+                            <div class="results-meta">
+                                <span id="results-count">0 địa điểm phù hợp</span>
+                                <div class="sort-options">
+                                    <label>Sắp xếp:</label>
+                                    <select id="sort-by" onchange="sortResults()">
+                                        <option value="score">Điểm tổng hợp</option>
+                                        <option value="material">Nguồn nguyên liệu</option>
+                                        <option value="cost">Chi phí</option>
+                                        <option value="infra">Hạ tầng</option>
+                                        <option value="policy">Chính sách</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="results-list" id="results-list">
+                            <!-- Results will be dynamically inserted here -->
+                            <div class="empty-state">
+                                <i class="fas fa-search"></i>
+                                <p>Chọn điều kiện lọc và nhấn "Tìm kiếm địa điểm" để xem kết quả</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compare Section -->
+            <section id="compare-section" class="section">
+                <div class="section-header">
+                    <h1>So sánh Địa điểm</h1>
+                    <p>So sánh chi tiết các địa điểm đã chọn</p>
+                </div>
+                <div class="compare-container">
+                    <div class="compare-placeholder" id="compare-placeholder">
+                        <i class="fas fa-balance-scale"></i>
+                        <p>Chọn tối đa 3 địa điểm từ kết quả tìm kiếm để so sánh</p>
+                    </div>
+                    <div class="compare-table-wrapper" id="compare-table-wrapper" style="display: none;">
+                        <table class="compare-table" id="compare-table">
+                            <!-- Comparison table will be generated here -->
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section id="map-section" class="section">
+                <div class="section-header">
+                    <h1>Bản đồ Địa điểm</h1>
+                    <p>Vị trí các KCN/KKT trên bản đồ Việt Nam</p>
+                </div>
+                <div class="map-container">
+                    <div class="map-wrapper" id="map-wrapper">
+                        <!-- SVG Map of Vietnam - Accurate outline based on geographic data -->
+                        <svg viewBox="0 0 500 900" class="vietnam-svg-map" id="vietnam-svg-map" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Background sea -->
+                            <rect width="500" height="900" fill="#e3f2fd"/>
+
+                            <!-- Vietnam mainland - accurate geographic outline -->
+                            <path id="vietnam-shape" d="
+                                M 285 45
+                                Q 305 50, 320 65
+                                Q 335 80, 340 100
+                                Q 338 115, 325 125
+                                L 310 135
+                                Q 295 140, 290 150
+                                Q 300 155, 315 165
+                                Q 330 180, 335 195
+                                Q 332 210, 320 220
+                                L 305 235
+                                Q 290 250, 285 270
+                                Q 295 285, 310 300
+                                Q 320 315, 315 335
+                                Q 305 355, 290 375
+                                Q 280 395, 275 420
+                                Q 285 440, 295 460
+                                Q 300 480, 295 500
+                                Q 285 520, 270 540
+                                Q 260 555, 255 575
+                                Q 265 595, 280 615
+                                Q 290 635, 285 660
+                                Q 275 680, 260 700
+                                Q 250 720, 245 745
+                                Q 255 765, 270 785
+                                Q 275 800, 265 815
+                                Q 250 825, 235 830
+                                Q 215 835, 195 825
+                                Q 175 815, 160 800
+                                Q 150 785, 155 765
+                                Q 165 745, 175 725
+                                Q 180 705, 170 685
+                                Q 155 670, 140 660
+                                Q 125 655, 115 665
+                                Q 105 680, 95 695
+                                Q 85 710, 90 730
+                                Q 100 750, 95 770
+                                Q 85 785, 70 790
+                                Q 55 792, 45 780
+                                Q 40 765, 50 750
+                                Q 65 735, 75 715
+                                Q 80 695, 75 675
+                                Q 65 660, 55 645
+                                Q 50 625, 60 610
+                                Q 75 600, 90 595
+                                Q 110 590, 125 580
+                                Q 140 565, 150 545
+                                Q 155 525, 150 505
+                                Q 140 490, 130 475
+                                Q 125 455, 135 440
+                                Q 150 430, 165 425
+                                Q 185 420, 200 410
+                                Q 210 395, 215 375
+                                Q 215 355, 205 340
+                                Q 190 330, 180 315
+                                Q 175 295, 185 280
+                                Q 200 270, 215 265
+                                Q 230 260, 240 250
+                                Q 245 235, 240 220
+                                Q 230 210, 220 200
+                                Q 215 185, 225 170
+                                Q 240 160, 255 155
+                                Q 265 150, 270 140
+                                Q 268 125, 260 115
+                                Q 250 110, 245 100
+                                Q 248 85, 260 75
+                                Q 275 60, 285 45
+                                Z"
+                                fill="#a5d6a7" stroke="#2e7d32" stroke-width="2"/>
+
+                            <!-- Hainan Island (China) - for reference -->
+                            <ellipse cx="380" cy="180" rx="35" ry="25" fill="#e0e0e0" stroke="#9e9e9e" stroke-width="1" opacity="0.5"/>
+
+                            <!-- Phu Quoc Island -->
+                            <ellipse cx="85" cy="720" rx="15" ry="20" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+
+                            <!-- Con Dao Islands -->
+                            <circle cx="230" cy="780" r="8" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1"/>
+
+                            <!-- Region labels with background -->
+                            <g class="region-labels">
+                                <text x="260" y="120" class="region-label">MIỀN BẮC</text>
+                                <text x="280" y="420" class="region-label">MIỀN TRUNG</text>
+                                <text x="140" y="680" class="region-label">MIỀN NAM</text>
+                            </g>
+
+                            <!-- Major cities/provinces labels -->
+                            <g class="city-labels">
+                                <!-- North -->
+                                <text x="250" y="105" class="city-label">Hà Nội</text>
+                                <text x="320" y="145" class="city-label">Hải Phòng</text>
+                                <text x="280" y="125" class="city-label">Bắc Ninh</text>
+                                <text x="290" y="175" class="city-label">Thái Bình</text>
+
+                                <!-- Central -->
+                                <text x="295" y="290" class="city-label">Thanh Hóa</text>
+                                <text x="280" y="380" class="city-label">Hà Tĩnh</text>
+                                <text x="265" y="540" class="city-label">Đà Nẵng</text>
+                                <text x="260" y="580" class="city-label">Quảng Nam</text>
+                                <text x="255" y="640" class="city-label">Quảng Ngãi</text>
+
+                                <!-- South -->
+                                <text x="180" y="605" class="city-label">TP.HCM</text>
+                                <text x="200" y="640" class="city-label">BR-VT</text>
+                                <text x="170" y="580" class="city-label">Đồng Nai</text>
+                                <text x="150" y="565" class="city-label">Bình Dương</text>
+                                <text x="100" y="700" class="city-label">Cần Thơ</text>
+                                <text x="85" cy="740" class="city-label">Hậu Giang</text>
+                            </g>
+
+                            <!-- Sea labels -->
+                            <text x="400" y="400" class="sea-label">Biển Đông</text>
+                            <text x="50" y="800" class="sea-label">Vịnh Thái Lan</text>
+
+                            <!-- Markers container - will be populated by JS -->
+                            <g id="svg-markers"></g>
+                        </svg>
+
+                        <!-- Tooltip -->
+                        <div class="map-tooltip" id="map-tooltip"></div>
+                    </div>
+                    <div class="map-sidebar">
+                        <div class="map-legend">
+                            <h3><i class="fas fa-info-circle"></i> Chú giải</h3>
+                            <div class="legend-item">
+                                <span class="marker-dot excellent"></span>
+                                <span>Rất phù hợp (>80 điểm)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="marker-dot good"></span>
+                                <span>Phù hợp (60-80 điểm)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="marker-dot moderate"></span>
+                                <span>Trung bình (40-60 điểm)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="marker-dot low"></span>
+                                <span>Thấp (<40 điểm)</span>
+                            </div>
+                        </div>
+
+                        <div class="map-locations-list">
+                            <h3><i class="fas fa-list"></i> Danh sách địa điểm</h3>
+                            <div class="locations-scroll" id="map-locations-list">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="section">
+                <div class="section-header">
+                    <h1>Hướng dẫn Sử dụng</h1>
+                    <p>Phương pháp đánh giá và lựa chọn địa điểm</p>
+                </div>
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3><i class="fas fa-clipboard-list"></i> Bộ Tiêu chí Đánh giá</h3>
+                        <div class="criteria-list">
+                            <div class="criteria-item">
+                                <h4>1. Nguồn nguyên liệu (25%)</h4>
+                                <ul>
+                                    <li>Khả năng tiếp cận nguồn cung nguyên liệu về mặt địa lý</li>
+                                    <li>Mức độ sẵn có, ổn định của nguồn cung nguyên liệu</li>
+                                </ul>
+                            </div>
+                            <div class="criteria-item">
+                                <h4>2. Chi phí sản xuất (25%)</h4>
+                                <ul>
+                                    <li>Chi phí sản xuất (điện, nước, nhân công)</li>
+                                    <li>Chi phí hậu cần (kho bãi, vận chuyển)</li>
+                                </ul>
+                            </div>
+                            <div class="criteria-item">
+                                <h4>3. Hạ tầng kỹ thuật & Logistics (25%)</h4>
+                                <ul>
+                                    <li>Kết nối qua hạ tầng giao thông</li>
+                                    <li>Khả năng cung cấp điện, nước, xử lý chất thải</li>
+                                </ul>
+                            </div>
+                            <div class="criteria-item">
+                                <h4>4. Nhân lực, Chính sách & Ưu đãi (25%)</h4>
+                                <ul>
+                                    <li>Sự sẵn sàng về mặt quy hoạch, pháp lý</li>
+                                    <li>Chính sách ưu đãi đặc thù tại khu vực</li>
+                                    <li>Khả năng cung ứng nguồn nhân lực tại chỗ</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fas fa-book"></i> Nguồn dữ liệu tham khảo</h3>
+                        <ul class="source-list">
+                            <li><a href="https://mpi.gov.vn" target="_blank">Bộ Kế hoạch và Đầu tư (MPI)</a></li>
+                            <li><a href="https://moit.gov.vn" target="_blank">Bộ Công Thương (MOIT)</a></li>
+                            <li><a href="https://khucongnghiep.com.vn" target="_blank">Cổng thông tin KCN Việt Nam</a></li>
+                            <li>Quy hoạch các tỉnh/thành phố đến 2030</li>
+                            <li>Nghị định 35/2022/NĐ-CP về quản lý KCN</li>
+                            <li>Luật Đầu tư 2020 (sửa đổi)</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <h3><i class="fas fa-lightbulb"></i> Cách sử dụng</h3>
+                        <ol class="usage-steps">
+                            <li>Chọn nhóm sản phẩm hóa chất muốn sản xuất</li>
+                            <li>Chọn vùng miền quan tâm</li>
+                            <li>Điều chỉnh trọng số các tiêu chí theo ưu tiên</li>
+                            <li>Thiết lập các yêu cầu bổ sung nếu cần</li>
+                            <li>Nhấn "Tìm kiếm địa điểm" để xem kết quả</li>
+                            <li>Chọn các địa điểm để so sánh chi tiết</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Location Detail Modal -->
+        <div class="modal" id="location-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Chi tiết địa điểm</h2>
+                    <button class="modal-close" onclick="closeModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Modal content will be dynamically inserted -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal()">Đóng</button>
+                    <button class="btn-primary" onclick="addToCompare()">
+                        <i class="fas fa-plus"></i> Thêm vào so sánh
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2025 Hệ thống Lựa chọn Địa điểm Nhà máy Hóa chất - PVFCCo</p>
+            <p class="disclaimer">Dữ liệu tham khảo từ các nguồn uy tín. Vui lòng xác minh thông tin trước khi đưa ra quyết định đầu tư.</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
